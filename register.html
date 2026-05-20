@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro - AsistenciaQR</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Estilos globales -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <!-- ==========================================
+       CONTENIDO PRINCIPAL
+  ========================================== -->
+  <div class="container py-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 col-md-9">
+
+        <!-- Encabezado -->
+        <div class="text-center mb-4">
+          <h1 class="title mb-2">Crear Cuenta</h1>
+          <p class="description mb-0">
+            Registra tu cuenta institucional para usar AsistenciaQR.
+          </p>
+        </div>
+
+        <!-- Formulario -->
+        <div class="card auth-card">
+          <div class="card-body p-4 p-md-5">
+
+            <form id="registerForm">
+              <!-- Nombre completo -->
+              <div class="mb-4">
+                <label class="form-label fw-bold text-uppercase small"
+                       style="color: var(--text-secondary); letter-spacing: .05em;">
+                  Nombre Completo
+                </label>
+                <input
+                  type="text"
+                  class="form-control form-control-lg rounded-4 py-3"
+                  placeholder="Juan Pérez"
+                  required>
+              </div>
+
+              <!-- Teléfono -->
+              <div class="mb-4">
+                <label class="form-label fw-bold text-uppercase small"
+                       style="color: var(--text-secondary); letter-spacing: .05em;">
+                  Teléfono
+                </label>
+                <input
+                  type="tel"
+                  class="form-control form-control-lg rounded-4 py-3"
+                  placeholder="+52 222 000 0000">
+              </div>
+
+              <!-- Correo electrónico -->
+              <div class="mb-4">
+                <label class="form-label fw-bold text-uppercase small"
+                       style="color: var(--text-secondary); letter-spacing: .05em;">
+                  Correo Electrónico
+                </label>
+                <input
+                  type="email"
+                  class="form-control form-control-lg rounded-4 py-3"
+                  placeholder="tu@correo.com"
+                  required>
+              </div>
+
+              <!-- Contraseña -->
+              <div class="mb-4">
+                <label class="form-label fw-bold text-uppercase small"
+                       style="color: var(--text-secondary); letter-spacing: .05em;">
+                  Contraseña
+                </label>
+                <input
+                  type="password"
+                  class="form-control form-control-lg rounded-4 py-3"
+                  placeholder="Mínimo 6 caracteres"
+                  minlength="6"
+                  required>
+              </div>
+
+              <!-- Rol -->
+              <div class="mb-4">
+                <label class="form-label fw-bold text-uppercase small"
+                       style="color: var(--text-secondary); letter-spacing: .05em;">
+                  Rol
+                </label>
+                <select
+                  class="form-select form-select-lg rounded-4 py-3"
+                  required>
+                  <option value="teacher" selected>Maestro</option>
+                  <option value="student">Alumno</option>
+                </select>
+              </div>
+
+              <!-- Botón -->
+              <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-enter py-3 w-100">
+                  Crear cuenta
+                </button>
+              </div>
+
+              <!-- Enlace -->
+              <p class="text-center mt-4 mb-0">
+                <span class="description">¿Ya tienes cuenta?</span>
+                <a href="login.html"
+                   class="fw-semibold text-decoration-none"
+                   style="color: var(--text-secondary);">
+                  Iniciar sesión
+                </a>
+              </p>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Tema -->
+  <script src="js/theme.js"></script>
+
+  <!-- Demo -->
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Cuenta creada correctamente.');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+/* ==========================================
+   VARIABLES GLOBALES - MODO CLARO
+========================================== */
+:root {
+  --bg-start: #f8fafc;
+  --bg-end: #e9f2ff;
+
+  --text-main: #0d1b2a;
+  --text-secondary: #0d6efd;
+  --text-muted: #6c757d;
+
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: #dee2e6;
+
+  --btn-bg: #0d6efd;
+  --btn-text: #ffffff;
+
+  --qr-bg: #ffffff;
+  --qr-border: #dee2e6;
+
+  --timer-bg: #0d6efd;
+  --timer-text: #ffffff;
+
+  --shadow-soft: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.08);
+  --shadow-medium: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+  --shadow-primary: 0 0.5rem 1rem rgba(13, 110, 253, 0.25);
+}
+
+/* ==========================================
+   VARIABLES GLOBALES - MODO OSCURO
+========================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-start: #06142d;
+    --bg-end: #071a3a;
+
+    --text-main: #ffffff;
+    --text-secondary: #19c8f5;
+    --text-muted: rgba(255, 255, 255, 0.65);
+
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(255, 255, 255, 0.12);
+
+    --btn-bg: #19c8f5;
+    --btn-text: #00203a;
+
+    --qr-bg: #ffffff;
+    --qr-border: rgba(255, 255, 255, 0.12);
+
+    --timer-bg: #19c8f5;
+    --timer-text: #00203a;
+
+    --shadow-soft: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.35);
+    --shadow-medium: 0 0.5rem 1rem rgba(0, 0, 0, 0.25);
+    --shadow-primary: 0 0.5rem 1rem rgba(25, 200, 245, 0.30);
+  }
+}
+
+/* ==========================================
+   ESTILOS GENERALES
+========================================== */
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  color: var(--text-main);
+}
+
+/* ==========================================
+   TARJETAS
+========================================== */
+.card {
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--card-bg);
+  color: var(--text-main);
+  box-shadow: var(--shadow-soft);
+}
+
+.auth-card {
+  backdrop-filter: blur(8px);
+}
+
+/* ==========================================
+   SPLASH SCREEN (index.html)
+========================================== */
+.splash-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.content {
+  max-width: 420px;
+  width: 100%;
+}
+
+.logo-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2rem;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-soft);
+}
+
+.logo-icon {
+  color: var(--text-secondary);
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.description {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 2.2rem;
+}
+
+/* ==========================================
+   BOTONES PERSONALIZADOS
+========================================== */
+.btn-enter {
+  background: var(--btn-bg);
+  border: none;
+  color: var(--btn-text);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.8rem 3.5rem;
+  min-width: 220px;
+  box-shadow: var(--shadow-primary);
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-enter:hover {
+  opacity: 0.95;
+  transform: translateY(-2px);
+  color: var(--btn-text);
+}
+
+.btn-enter:focus {
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* ==========================================
+   CONTENEDOR DEL QR
+========================================== */
+.qr-box {
+  width: 260px;
+  height: 260px;
+  margin: 0 auto;
+  border-radius: 1rem;
+  background: var(--qr-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--qr-border);
+  box-shadow:
+    inset 0 0 0 8px #ffffff,
+    var(--shadow-medium);
+}
+
+/* QR de ejemplo temporal */
+.qr-placeholder {
+  width: 180px;
+  height: 180px;
+  background:
+    repeating-linear-gradient(90deg, #000 0 10px, #fff 10px 20px),
+    repeating-linear-gradient(#000 0 10px, #fff 10px 20px);
+  background-blend-mode: multiply;
+}
+
+/* ==========================================
+   CONTADOR CIRCULAR
+========================================== */
+.timer-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--timer-bg);
+  color: var(--timer-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5rem auto 0;
+  box-shadow: var(--shadow-primary);
+}
+
+/* ==========================================
+   EFECTO HOVER EN TARJETAS
+========================================== */
+.feature-card {
+  transition: transform 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Tema claro manual */
+html.light {
+  --bg-start: #f8fafc;
+  --bg-end: #e9f2ff;
+  --text-main: #0d1b2a;
+  --text-secondary: #0d6efd;
+  --text-muted: #6c757d;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --btn-bg: #0d6efd;
+  --btn-text: #ffffff;
+}
+
+/* Tema oscuro manual */
+html.dark {
+  --bg-start: #06142d;
+  --bg-end: #071a3a;
+  --text-main: #ffffff;
+  --text-secondary: #19c8f5;
+  --text-muted: rgba(255, 255, 255, 0.65);
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --btn-bg: #19c8f5;
+  --btn-text: #00203a;
+}
+
+/* Área simulada de la cámara */
+    .camera-frame {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      background: #000;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+
+    /* Esquinas del escáner */
+    .camera-frame::before,
+    .camera-frame::after,
+    .camera-corners::before,
+    .camera-corners::after {
+      content: "";
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      border: 4px solid #7c3aed;
+      z-index: 2;
+    }
+
+    .camera-frame::before {
+      top: 0;
+      left: 0;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .camera-frame::after {
+      top: 0;
+      right: 0;
+      border-left: none;
+      border-bottom: none;
+    }
+
+    .camera-corners::before {
+      bottom: 0;
+      left: 0;
+      border-right: none;
+      border-top: none;
+    }
+
+    .camera-corners::after {
+      bottom: 0;
+      right: 0;
+      border-left: none;
+      border-top: none;
+    }
+
+    /* Línea de escaneo */
+    .scan-line {
+      position: absolute;
+      top: 20%;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #7c3aed, transparent);
+      box-shadow: 0 0 10px rgba(124, 58, 237, 0.8);
+      animation: scanMove 2s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+
+    @keyframes scanMove {
+      from { top: 20%; }
+      to   { top: 80%; }
+    }
+
+    /* Input más grande */
+    .manual-input {
+      border-radius: 1rem;
+      padding: 1rem 1.25rem;
+      min-height: 64px;
+      font-size: 1.05rem;
+    }
+
+    /* Botón con gradiente */
+    .btn-gradient {
+      background: linear-gradient(90deg, #7c3aed, #0dcaf0);
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      border-radius: 1rem;
+      padding: 1rem 2rem;
+      box-shadow: 0 0.5rem 1rem rgba(13, 202, 240, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-gradient:hover {
+      transform: translateY(-2px);
+      color: #fff;
+      opacity: 0.95;
+    }
+
+    /* Código de ejemplo */
+    .code-format {
+      color: #7c3aed;
+      font-family: monospace;
+      font-size: 1rem;
+    }
