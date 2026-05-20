@@ -221,7 +221,7 @@
 
           <!-- Botón terminar sesión -->
           <div class="d-grid col-md-6 mx-auto">
-            <a href="dashboard-maestro.html"
+            <button id="btnTerminarSesion"
                class="btn btn-lg rounded-pill py-3 fw-semibold"
                style="
                  border: 1px solid rgba(220,53,69,0.35);
@@ -229,7 +229,7 @@
                  background: rgba(220,53,69,0.08);
                ">
               Terminar sesión
-            </a>
+            </button>
           </div>
 
         </div>
@@ -242,47 +242,16 @@
   <!-- ==========================================
        SCRIPTS
   ========================================== -->
-  <script>
-    // Configuración del temporizador
-    let totalSeconds = 20 * 60; // 20 minutos
-    let remainingSeconds = totalSeconds;
-
-    const minutesValue = document.getElementById('minutesValue');
-    const progressCircle = document.getElementById('progressCircle');
-
-    const radius = 75;
-    const circumference = 2 * Math.PI * radius;
-
-    progressCircle.style.strokeDasharray = circumference;
-
-    function updateTimer() {
-      if (remainingSeconds < 0) return;
-
-      // Mostrar minutos redondeados hacia arriba
-      const minutes = Math.ceil(remainingSeconds / 60);
-      minutesValue.textContent = minutes;
-
-      // Actualizar progreso circular
-      const progress = remainingSeconds / totalSeconds;
-      const offset = circumference * (1 - progress);
-      progressCircle.style.strokeDashoffset = offset;
-
-      // Terminar
-      if (remainingSeconds === 0) {
-        return;
-      }
-
-      remainingSeconds--;
-    }
-
-    updateTimer();
-    setInterval(updateTimer, 1000);
-  </script>
+  <!-- QRCode Library (clásico, no módulo) -->
+  <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs@gh-pages/qrcode.min.js"></script>
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
   <!-- Tema -->
   <script src="js/theme.js"></script>
+
+  <!-- Lógica de QR -->
+  <script type="module" src="js/qr.js"></script>
 </body>
 </html>

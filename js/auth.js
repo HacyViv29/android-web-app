@@ -100,7 +100,20 @@ if (loginForm) {
     setBtnLoading(btn, true);
 
     const email    = document.getElementById("emailInput").value.trim();
-    const password = document.getElementById("passwordInput").value;
+    const password = document.getElementById("passwordInput").value.trim();
+
+    // Validación de campos vacíos ANTES de enviar a Firebase
+    if (!email) {
+      mostrarError("Por favor, ingresa tu correo electrónico.");
+      setBtnLoading(btn, false);
+      return;
+    }
+
+    if (!password) {
+      mostrarError("Por favor, ingresa tu contraseña.");
+      setBtnLoading(btn, false);
+      return;
+    }
 
     try {
       const cred = await signInWithEmailAndPassword(auth, email, password);
@@ -115,6 +128,13 @@ if (loginForm) {
 
     } catch (err) {
       setBtnLoading(btn, false);
+      
+      // Logs detallados para debugging (ver en consola del navegador)
+      console.error("Firebase Error Code:", err.code);
+      console.error("Firebase Error Message:", err.message);
+      console.error("Full Error:", err);
+
+      // Traducir y mostrar error al usuario
       mostrarError(traducirError(err.code || err.message));
     }
   });
@@ -139,11 +159,52 @@ if (registerForm) {
     const nombre   = document.getElementById("nombreInput").value.trim();
     const telefono = document.getElementById("telefonoInput").value.trim();
     const email    = document.getElementById("emailInput").value.trim();
-    const password = document.getElementById("passwordInput").value;
+    const password = document.getElementById("passwordInput").value.trim();
     const rol      = document.getElementById("rolSelect").value; // "maestro" o "alumno"
+
+    // Validación de campos vacíos ANTES de enviar a Firebase
+    if (!nombre) {
+      mostrarError("Por favor, ingresa tu nombre completo.");
+      setBtnLoading(btn, false);
+      return;
+    }
+
+    if (!telefono) {
+      mostrarError("Por favor, ingresa tu teléfono.");
+      setBtnLoading(btn, false);
+      return;
+    }
+
+    if (!email) {
+      mostrarError("Por favor, ingresa tu correo electrónico.");
+      setBtnLoading(btn, false);
+      return;
+    }
+
+    if (!password || password.length < 6) {
+      mostrarError("La contraseña debe tener al menos 6 caracteres.");
+      setBtnLoading(btn, false);
+      return;
+    }
+
+    if (!rol) {
+      mostrarError("Por favor, selecciona un rol.");
+      setBtnLoading(btn, false);
+      return;
+    }
+
+    // Logs de lo que se enviará a Firebase
+    console.log("📝 Registrando usuario:", {
+      nombre,
+      email,
+      rol,
+      passwordLength: password.length
+    });
 
     try {
       const cred = await createUserWithEmailAndPassword(auth, email, password);
+      
+      console.log("✅ Usuario creado en Firebase:", cred.user.uid);
 
       // Escribir perfil en Firestore (colección "usuarios")
       await setDoc(doc(db, "usuarios", cred.user.uid), {
@@ -154,12 +215,20 @@ if (registerForm) {
         rol:      rol
       });
 
+      console.log("✅ Perfil guardado en Firestore");
+
       window.location.href = rol === "maestro"
         ? "dashboard-maestro.html"
         : "dashboard-alumno.html";
 
     } catch (err) {
       setBtnLoading(btn, false);
+      
+      // Logs detallados para debugging
+      console.error("❌ Firebase Error Code:", err.code);
+      console.error("❌ Firebase Error Message:", err.message);
+      console.error("❌ Full Error:", err);
+
       mostrarError(traducirError(err.code));
     }
   });

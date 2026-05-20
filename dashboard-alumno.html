@@ -202,7 +202,7 @@
                   <th class="px-4 py-3">Estado</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody id="tablaHistorialAlumno">
                 <tr>
                   <td class="px-4 py-3">20/05/2026</td>
                   <td class="px-4 py-3 fw-semibold">Cálculo Diferencial</td>
@@ -289,5 +289,8 @@
     document.getElementById("btnSalir")
       .addEventListener("click", cerrarSesion);
   </script>
+
+  <!-- Lógica de historial para alumno -->
+  <script type="module" src="js/historial-alumno.js"></script>
 </body>
 </html>
