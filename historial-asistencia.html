@@ -324,5 +324,15 @@
 
   <!-- Tema -->
   <script src="js/theme.js"></script>
+  <script type="module">
+    import { cerrarSesion } from "./js/auth.js";
+    import { requiereAuth  } from "./js/auth.js";
+
+    // Guarda la ruta según el dashboard
+    requiereAuth("maestro"); // o "alumno" según el archivo
+
+    document.getElementById("btnSalir")
+      .addEventListener("click", cerrarSesion);
+  </script>
 </body>
 </html>

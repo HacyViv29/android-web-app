@@ -33,10 +33,9 @@
         </button>
 
         <!-- Salir -->
-        <a href="login.html"
-           class="btn btn-sm btn-outline-primary rounded-pill px-3">
+        <button id="btnSalir" class="btn btn-sm btn-outline-primary rounded-pill px-3">
           Salir
-        </a>
+        </button>
       </div>
     </div>
   </nav>
@@ -279,5 +278,16 @@
 
   <!-- Tema -->
   <script src="js/theme.js"></script>
+
+  <script type="module">
+    import { cerrarSesion } from "./js/auth.js";
+    import { requiereAuth  } from "./js/auth.js";
+
+    // Guarda la ruta según el dashboard
+    requiereAuth("alumno"); 
+
+    document.getElementById("btnSalir")
+      .addEventListener("click", cerrarSesion);
+  </script>
 </body>
 </html>

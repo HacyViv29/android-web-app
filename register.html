@@ -40,6 +40,7 @@
                 </label>
                 <input
                   type="text"
+                  id="nombreInput"
                   class="form-control form-control-lg rounded-4 py-3"
                   placeholder="Juan Pérez"
                   required>
@@ -53,6 +54,7 @@
                 </label>
                 <input
                   type="tel"
+                  id="telefonoInput"
                   class="form-control form-control-lg rounded-4 py-3"
                   placeholder="+52 222 000 0000">
               </div>
@@ -65,6 +67,7 @@
                 </label>
                 <input
                   type="email"
+                  id="emailInput"
                   class="form-control form-control-lg rounded-4 py-3"
                   placeholder="tu@correo.com"
                   required>
@@ -78,6 +81,7 @@
                 </label>
                 <input
                   type="password"
+                  id="passwordInput"
                   class="form-control form-control-lg rounded-4 py-3"
                   placeholder="Mínimo 6 caracteres"
                   minlength="6"
@@ -91,10 +95,11 @@
                   Rol
                 </label>
                 <select
+                  id="rolSelect
                   class="form-select form-select-lg rounded-4 py-3"
                   required>
-                  <option value="teacher" selected>Maestro</option>
-                  <option value="student">Alumno</option>
+                  <option value="maestro" selected>Maestro</option>
+                  <option value="alumno">Alumno</option>
                 </select>
               </div>
 
@@ -129,13 +134,7 @@
   <!-- Tema -->
   <script src="js/theme.js"></script>
 
-  <!-- Demo -->
-  <script>
-    document.getElementById('registerForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      alert('Cuenta creada correctamente.');
-      window.location.href = 'login.html';
-    });
-  </script>
+  <!-- Autenticación -->
+  <script type="module" src="js/auth.js"></script>
 </body>
 </html>
