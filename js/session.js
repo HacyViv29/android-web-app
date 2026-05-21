@@ -1,6 +1,10 @@
 // js/session.js
 import { addDoc, collection } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
 import { auth, db } from "./firebase-config.js";
+import { manejarBtnRegreso, requiereAuth } from "./auth.js";
+
+// Verificar autenticación
+requiereAuth("maestro");
 
 // ─── UTILIDADES ────────────────────────────────────────────────────────────
 
@@ -23,6 +27,9 @@ function ocultarError() {
 }
 
 // ─── ESCUCHADORES DE EVENTOS ───────────────────────────────────────────────
+
+// Inicializar botón de regreso
+manejarBtnRegreso("btnRegreso");
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("crearSesionForm");

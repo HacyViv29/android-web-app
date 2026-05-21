@@ -71,6 +71,8 @@ export function requiereAuth(rolRequerido) {
       return;
     }
     const rol = snap.data().rol;
+    // Guardar rol en sessionStorage para fallback rápido en botones de regreso
+    sessionStorage.setItem("rolUsuario", rol);
     if (rolRequerido && rol !== rolRequerido) {
       // Rol incorrecto: manda al dashboard correcto
       window.location.href = rol === "maestro"
@@ -83,8 +85,86 @@ export function requiereAuth(rolRequerido) {
 // ─── LOGOUT ────────────────────────────────────────────────────────────────
 
 export async function cerrarSesion() {
+  // Limpiar sessionStorage al cerrar sesión
+  sessionStorage.removeItem("rolUsuario");
   await signOut(auth);
   window.location.href = "login.html";
+}
+
+// ─── BOTÓN REGRESO/SALIR ──────────────────────────────────────────────────
+// Maneja el botón de regreso en páginas secundarias
+// Si hay usuario autenticado → Intenta regresar, sino cierra sesión
+// Si no hay usuario → Intenta regresar, sino va a login
+
+export function manejarBtnRegreso(btnId = "btnRegreso") {
+  // Función que configura el listener
+  function configurarBton() {
+    const btn = document.getElementById(btnId);
+    if (!btn) {
+      console.warn(`⚠️ Botón "${btnId}" no encontrado en el DOM`);
+      return;
+    }
+
+    btn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      console.log("🔙 Click en botón de regreso");
+      
+      // Obtener el rol guardado en sessionStorage
+      const rolGuardado = sessionStorage.getItem("rolUsuario");
+      console.log("💾 Rol en sessionStorage:", rolGuardado);
+      
+      if (rolGuardado) {
+        // Redirigir directamente al dashboard del rol
+        const dashboard = rolGuardado === "maestro" 
+          ? "dashboard-maestro.html" 
+          : "dashboard-alumno.html";
+        console.log("✅ Redirigiendo a:", dashboard);
+        window.location.href = dashboard;
+        return;
+      }
+      
+      // Si no hay rol en sessionStorage, obtener de Firestore
+      if (auth.currentUser) {
+        console.log("🔐 Obteniendo rol de Firestore...");
+        try {
+          const snap = await getDoc(doc(db, "usuarios", auth.currentUser.uid));
+          if (snap.exists()) {
+            const rol = snap.data().rol;
+            sessionStorage.setItem("rolUsuario", rol);
+            console.log("👤 Rol detectado:", rol);
+            
+            const dashboard = rol === "maestro" 
+              ? "dashboard-maestro.html" 
+              : "dashboard-alumno.html";
+            console.log("✅ Redirigiendo a:", dashboard);
+            window.location.href = dashboard;
+          } else {
+            console.error("❌ Usuario no encontrado en Firestore");
+            window.location.href = "login.html";
+          }
+        } catch (error) {
+          console.error("❌ Error obteniendo rol de Firestore:", error);
+          window.location.href = "login.html";
+        }
+      } else {
+        console.log("➡️ No hay usuario, yendo a login...");
+        window.location.href = "login.html";
+      }
+    });
+    
+    console.log(`✅ Botón "${btnId}" configurado correctamente`);
+  }
+  
+  // Si el DOM ya está listo, configurar inmediatamente
+  if (document.readyState === "loading") {
+    console.log("⏳ Esperando a DOMContentLoaded...");
+    document.addEventListener("DOMContentLoaded", configurarBton, { once: true });
+  } else {
+    console.log("📄 DOM ya está listo, configurando botón...");
+    configurarBton();
+  }
 }
 
 // ─── LOGIN ─────────────────────────────────────────────────────────────────
@@ -122,6 +202,8 @@ if (loginForm) {
       if (!snap.exists()) throw new Error("sin-perfil");
 
       const rol = snap.data().rol;
+      // Guardar rol en sessionStorage para fallback rápido en botones de regreso
+      sessionStorage.setItem("rolUsuario", rol);
       window.location.href = rol === "maestro"
         ? "dashboard-maestro.html"
         : "dashboard-alumno.html";
@@ -216,6 +298,9 @@ if (registerForm) {
       });
 
       console.log("✅ Perfil guardado en Firestore");
+
+      // Guardar rol en sessionStorage para fallback rápido en botones de regreso
+      sessionStorage.setItem("rolUsuario", rol);
 
       window.location.href = rol === "maestro"
         ? "dashboard-maestro.html"

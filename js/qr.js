@@ -1,6 +1,13 @@
 // js/qr.js
 import { updateDoc, doc } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
 import { auth, db } from "./firebase-config.js";
+import { manejarBtnRegreso, requiereAuth } from "./auth.js";
+
+// Verificar autenticación
+requiereAuth("maestro");
+
+// Inicializar botón de regreso
+manejarBtnRegreso("btnRegreso");
 
 // ─── ESTADO GLOBAL ─────────────────────────────────────────────────────────
 

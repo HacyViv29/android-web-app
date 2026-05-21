@@ -1,5 +1,8 @@
-// js/camera.js
+import { manejarBtnRegreso } from "./auth.js";
 import { procesarToken } from "./attendance.js";
+
+// Inicializar botón de regreso
+manejarBtnRegreso("btnRegreso");
 
 const video = document.getElementById("video");
 let html5Qrcode = null;

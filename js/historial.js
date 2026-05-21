@@ -10,13 +10,20 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-auth.js";
 import { auth, db } from "./firebase-config.js";
+import { manejarBtnRegreso, requiereAuth } from "./auth.js";
+
+// Verificar autenticación
+requiereAuth("maestro");
+
+// Inicializar botón de regreso
+manejarBtnRegreso("btnRegreso");
 
 // ─── CARGAR HISTORIAL DE SESIONES (MAESTRO) ───────────────────────────────
 
 async function cargarSesiones() {
   const tbody = document.getElementById("tablaSesiones");
   if (!tbody) {
-    console.error("Elemento #tablaSesiones no encontrado");
+    console.error("❌ Elemento #tablaSesiones no encontrado");
     return;
   }
 
@@ -25,9 +32,12 @@ async function cargarSesiones() {
 
   // Validar autenticación
   if (!auth.currentUser) {
+    console.warn("⚠️ Usuario no autenticado al intentar cargar sesiones");
     tbody.innerHTML = '<tr><td colspan="6" class="text-center p-4">No autenticado</td></tr>';
     return;
   }
+
+  console.log(`📋 Cargando sesiones para maestro: ${auth.currentUser.uid}`);
 
   try {
     // Query: sesiones del maestro actual, ordenadas por expira descendente
@@ -40,7 +50,10 @@ async function cargarSesiones() {
 
     const sesionesSnap = await getDocs(q);
 
+    console.log(`📊 Sesiones encontradas: ${sesionesSnap.size}`);
+
     if (sesionesSnap.empty) {
+      console.warn("⚠️ Este maestro no tiene sesiones registradas");
       tbody.innerHTML = '<tr><td colspan="6" class="text-center p-4 text-muted">No hay sesiones registradas</td></tr>';
       return;
     }
@@ -50,7 +63,9 @@ async function cargarSesiones() {
       const sesionData = sesionDoc.data();
       const sesionId = sesionDoc.id;
 
-      // Contar presentes
+      console.log(`🔄 Procesando sesión: ${sesionId}`, sesionData);
+
+      // Contar presentes (sin usar orderBy para evitar índice)
       const presentes = await contarAsistentes(sesionId);
 
       // Formatear fecha
@@ -69,9 +84,23 @@ async function cargarSesiones() {
       tbody.appendChild(rowDetalle);
     }
 
+    console.log("✅ Sesiones cargadas exitosamente");
+
   } catch (error) {
-    console.error("Error al cargar sesiones:", error);
-    tbody.innerHTML = '<tr><td colspan="6" class="text-center p-4 text-danger">Error al cargar datos</td></tr>';
+    console.error("❌ Error al cargar sesiones:", error);
+    console.error("Error code:", error.code);
+    console.error("Error message:", error.message);
+    
+    // Mostrar mensaje de error más específico
+    if (error.code === "failed-precondition") {
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center p-4 text-danger">⚠️ Se necesita crear índices en Firestore. Intenta más tarde.</td></tr>';
+    } else if (error.message?.includes("AbortError") || error.code === "NETWORK_ERROR") {
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center p-4 text-warning">⚠️ Problema de conexión. Recargando...</td></tr>';
+      // Reintentar después de 2 segundos
+      setTimeout(() => cargarSesiones(), 2000);
+    } else {
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center p-4 text-danger">Error: ' + error.message + '</td></tr>';
+    }
   }
 }
 
@@ -82,9 +111,10 @@ async function contarAsistentes(sesionId) {
     const asistenciasRef = collection(db, "asistencias");
     const q = query(asistenciasRef, where("sesionId", "==", sesionId));
     const snap = await getDocs(q);
+    console.log(`  └─ Sesión ${sesionId}: ${snap.size} asistentes`);
     return snap.size;
   } catch (error) {
-    console.error("Error contando asistentes:", error);
+    console.error("❌ Error contando asistentes para sesión " + sesionId + ":", error);
     return 0;
   }
 }
@@ -164,10 +194,11 @@ async function cargarAsistentes(sesionId, filaDetalle) {
 
   try {
     const asistenciasRef = collection(db, "asistencias");
+    // 🔧 Cambio: Eliminar orderBy para evitar necesidad de índice compuesto
+    // Firestore requiere índice cuando usas where + orderBy en campos diferentes
     const q = query(
       asistenciasRef,
-      where("sesionId", "==", sesionId),
-      orderBy("timestamp", "desc")
+      where("sesionId", "==", sesionId)
     );
 
     const asistenciasSnap = await getDocs(q);
@@ -176,6 +207,15 @@ async function cargarAsistentes(sesionId, filaDetalle) {
       contenedor.innerHTML = '<p class="description mb-0">No hay registros de asistencia.</p>';
       return;
     }
+
+    // Ordenar en JavaScript después de obtener datos
+    const asistencias = asistenciasSnap.docs.map(doc => ({
+      ...doc.data(),
+      id: doc.id
+    }));
+    
+    // Ordenar por timestamp descendente
+    asistencias.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
     // Crear tabla de asistentes
     let html = `
@@ -192,17 +232,18 @@ async function cargarAsistentes(sesionId, filaDetalle) {
           <tbody>
     `;
 
-    for (const asistenciaDoc of asistenciasSnap.docs) {
-      const asistenciaData = asistenciaDoc.data();
-      const hora = new Date(asistenciaData.timestamp).toLocaleTimeString("es-ES", {
-        hour: "2-digit",
-        minute: "2-digit"
-      });
+    for (const asistenciaData of asistencias) {
+      const hora = asistenciaData.timestamp 
+        ? new Date(asistenciaData.timestamp).toLocaleTimeString("es-ES", {
+            hour: "2-digit",
+            minute: "2-digit"
+          })
+        : "N/A";
 
       html += `
         <tr>
-          <td>${asistenciaData.alumnoNombre}</td>
-          <td><small>${asistenciaData.alumnoEmail}</small></td>
+          <td>${asistenciaData.alumnoNombre || "Sin nombre"}</td>
+          <td><small>${asistenciaData.alumnoEmail || "Sin email"}</small></td>
           <td>${hora}</td>
           <td>
             <span class="badge rounded-pill text-bg-success">
@@ -220,10 +261,13 @@ async function cargarAsistentes(sesionId, filaDetalle) {
     `;
 
     contenedor.innerHTML = html;
+    console.log(`✅ Asistentes cargados para sesión ${sesionId}: ${asistencias.length}`);
 
   } catch (error) {
-    console.error("Error al cargar asistentes:", error);
-    contenedor.innerHTML = '<p class="description mb-0 text-danger">Error al cargar asistentes.</p>';
+    console.error("❌ Error al cargar asistentes:", error);
+    console.error("Código del error:", error.code);
+    // Mostrar error más amigable
+    contenedor.innerHTML = `<p class="description mb-0 text-warning">No se pudieron cargar los asistentes (${error.code})</p>`;
   }
 }
 
@@ -251,9 +295,22 @@ async function eliminarSesion(sesionId) {
 
 // ─── INICIALIZAR AL CARGAR PÁGINA ────────────────────────────────────────
 
-// Esperar a que el usuario esté autenticado ANTES de cargar sesiones
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    cargarSesiones();
-  }
-});
+console.log("📄 historial.js cargado");
+console.log("👤 Usuario autenticado:", auth.currentUser ? auth.currentUser.uid : "NO");
+
+// La autenticación ya está validada por requiereAuth en dashboard-maestro.html
+// Solo cargar sesiones cuando el usuario esté autenticado
+if (auth.currentUser) {
+  console.log("✅ Usuario autenticado, cargando sesiones...");
+  cargarSesiones();
+} else {
+  // Si por algún motivo no hay usuario, esperar al cambio de autenticación
+  console.log("⏳ Esperando autenticación...");
+  const unsubscribe = onAuthStateChanged(auth, (user) => {
+    if (user) {
+      console.log("✅ Usuario autenticado:", user.uid);
+      cargarSesiones();
+      unsubscribe(); // Dejar de escuchar después de cargar
+    }
+  });
+}

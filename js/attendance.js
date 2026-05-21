@@ -9,6 +9,13 @@ import {
   setDoc
 } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
 import { auth, db } from "./firebase-config.js";
+import { manejarBtnRegreso, requiereAuth } from "./auth.js";
+
+// Verificar autenticación
+requiereAuth("alumno");
+
+// Inicializar botón de regreso
+manejarBtnRegreso("btnRegreso");
 
 // ─── PROCESAR TOKEN (desde escáner QR o entrada manual) ──────────────────
 
