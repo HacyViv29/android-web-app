@@ -7,6 +7,7 @@ manejarBtnRegreso("btnRegreso");
 const video = document.getElementById("video");
 let html5Qrcode = null;
 let camaraActiva = false;
+let escaneoEnProceso = false; // Flag para evitar múltiples escaneos simultáneos
 
 // ────────────────────────────────────────────────────────────────────
 // 1️⃣ DETECTAR SI ESTÁ EN CORDOVA O EN NAVEGADOR
@@ -113,9 +114,30 @@ async function iniciarCamara() {
     html5Qrcode = new Html5Qrcode("video");
 
     // PASO 4: Definir callbacks
-    const onScanSuccess = (decodedText, decodedResult) => {
+    const onScanSuccess = async (decodedText, decodedResult) => {
+      // Evitar procesar múltiples QR simultáneamente
+      if (escaneoEnProceso) {
+        console.log("⚠️ Escaneo en proceso, ignorando lectura duplicada");
+        return;
+      }
+
+      escaneoEnProceso = true;
       console.log("✅ QR decodificado:", decodedText);
-      procesarToken(decodedText);
+      
+      // Detener cámara INMEDIATAMENTE
+      try {
+        await html5Qrcode.stop();
+        camaraActiva = false;
+        actualizarUI(false);
+        console.log("✅ Cámara detenida");
+      } catch (error) {
+        console.error("Error deteniendo cámara:", error);
+      }
+
+      // Procesar el token
+      await procesarToken(decodedText);
+      
+      escaneoEnProceso = false;
     };
 
     const onScanError = (errorMessage) => {
@@ -147,9 +169,30 @@ async function iniciarCamara() {
       // Fallback: intentar con cámara frontal
       html5Qrcode = new Html5Qrcode("video");
 
-      const onScanSuccess = (decodedText, decodedResult) => {
+      const onScanSuccess = async (decodedText, decodedResult) => {
+        // Evitar procesar múltiples QR simultáneamente
+        if (escaneoEnProceso) {
+          console.log("⚠️ Escaneo en proceso, ignorando lectura duplicada");
+          return;
+        }
+
+        escaneoEnProceso = true;
         console.log("✅ QR decodificado:", decodedText);
-        procesarToken(decodedText);
+        
+        // Detener cámara INMEDIATAMENTE
+        try {
+          await html5Qrcode.stop();
+          camaraActiva = false;
+          actualizarUI(false);
+          console.log("✅ Cámara detenida");
+        } catch (error) {
+          console.error("Error deteniendo cámara:", error);
+        }
+
+        // Procesar el token
+        await procesarToken(decodedText);
+        
+        escaneoEnProceso = false;
       };
 
       const onScanError = (errorMessage) => {
