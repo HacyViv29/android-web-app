@@ -76,9 +76,9 @@ function generarQR() {
   const container = document.getElementById("qrContainer");
   container.innerHTML = ""; // Limpiar
 
-  // Crear QR con el token (versión simple sin opciones avanzadas)
+  // Crear QR con formato sesionId|token para compatibilidad con Android
   new QRCode(container, {
-    text: sesionActual.token,
+    text: `${sesionActual.sesionId}|${sesionActual.token}`,
     width: 200,
     height: 200
   });

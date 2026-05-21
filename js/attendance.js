@@ -19,9 +19,9 @@ manejarBtnRegreso("btnRegreso");
 
 // ─── PROCESAR TOKEN (desde escáner QR o entrada manual) ──────────────────
 
-export async function procesarToken(token) {
+export async function procesarToken(qrContent) {
   // Limpiar espacios en blanco
-  token = token.trim();
+  qrContent = qrContent.trim();
 
   // Validar autenticación
   if (!auth.currentUser) {
@@ -30,15 +30,48 @@ export async function procesarToken(token) {
   }
 
   try {
-    // Buscar sesión activa con este token
-    const sesionesRef = collection(db, "sesiones");
-    const q = query(
-      sesionesRef,
-      where("token", "==", token),
-      where("activa", "==", true)
-    );
+    // Parsear formato sesionId|token (compatible con Android)
+    let sesionId = null;
+    let token = null;
 
-    const querySnapshot = await getDocs(q);
+    if (qrContent.includes("|")) {
+      // Formato nuevo: sesionId|token
+      const parts = qrContent.split("|");
+      if (parts.length === 2) {
+        sesionId = parts[0].trim();
+        token = parts[1].trim();
+      }
+    } else {
+      // Fallback: solo token (formato antiguo o entrada manual)
+      token = qrContent;
+    }
+
+    if (!token) {
+      alert("❌ Formato de código QR no válido.");
+      return;
+    }
+
+    // Buscar sesión activa con este token
+    let querySnapshot = null;
+    const sesionesRef = collection(db, "sesiones");
+
+    if (sesionId) {
+      // Búsqueda optimizada: si tenemos sesionId, obtener documento directo
+      const docRef = doc(db, "sesiones", sesionId);
+      const docSnap = await getDoc(docRef);
+      querySnapshot = {
+        empty: !docSnap.exists(),
+        docs: docSnap.exists() ? [{ id: sesionId, data: () => docSnap.data() }] : []
+      };
+    } else {
+      // Búsqueda por token (fallback)
+      const q = query(
+        sesionesRef,
+        where("token", "==", token),
+        where("activa", "==", true)
+      );
+      querySnapshot = await getDocs(q);
+    }
 
     if (querySnapshot.empty) {
       alert("❌ Código QR no válido o sesión expirada.");
@@ -47,7 +80,13 @@ export async function procesarToken(token) {
 
     const sesionDoc = querySnapshot.docs[0];
     const sesionData = sesionDoc.data();
-    const sesionId = sesionDoc.id;
+    const actualSesionId = sesionDoc.id;
+
+    // Validar que el token coincida (protección adicional cuando se parsea sesionId|token)
+    if (token !== sesionData.token) {
+      alert("❌ Token no coincide con la sesión.");
+      return;
+    }
 
     // Validar que no ha expirado
     const ahora = Math.floor(Date.now() / 1000);
@@ -69,11 +108,11 @@ export async function procesarToken(token) {
 
     // Crear documento de asistencia
     // ID: sesionId_alumnoId (previene duplicados, idempotente)
-    const asistenciaId = `${sesionId}_${auth.currentUser.uid}`;
+    const asistenciaId = `${actualSesionId}_${auth.currentUser.uid}`;
 
     const asistenciaData = {
       alumnoId: auth.currentUser.uid,
-      sesionId: sesionId,
+      sesionId: actualSesionId,
       timestamp: Date.now(),
       alumnoNombre: alumnoNombre,
       alumnoEmail: alumnoEmail

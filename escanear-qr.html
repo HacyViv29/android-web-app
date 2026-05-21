@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self' data: gap: https: https://ssl.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://apis.google.com;
+    script-src 'self' 'unsafe-inline' 'unsafe-eval' gap: https: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com;
+    style-src 'self' 'unsafe-inline' https: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://fonts.googleapis.com;
+    img-src 'self' data: https: blob:;
+    connect-src 'self' https: blob: wss:;
+    font-src 'self' data: https: https://fonts.gstatic.com;
+    media-src 'self' blob: https: mediastream:;
+    object-src 'none';
+    frame-src 'self' https:;
+  ">
   <title>Escanear QR - AsistenciaQR</title>
 
   <!-- Bootstrap -->
@@ -44,15 +55,22 @@
           </p>
         </div>
 
+        <!-- BOTONES DE CONTROL -->
+        <div class="d-grid gap-2 mb-4">
+          <button id="btnIniciarEscaneo" class="btn btn-gradient btn-lg">
+            🎥 Iniciar Escaneo
+          </button>
+          <button id="btnDetenerEscaneo" class="btn btn-secondary btn-lg" style="display: none;">
+            ⏹️ Detener Escaneo
+          </button>
+        </div>
+
         <!-- Cámara -->
         <div class="camera-frame mb-4">
-            <video
+            <div
                 id="video"
-                autoplay
-                playsinline
-                muted
-                style="width: 100%; height: 100%; object-fit: cover;">
-            </video>
+                style="width: 100%; height: 100%; position: relative;">
+            </div>
 
             <div class="camera-corners"></div>
             <div class="scan-line"></div>
