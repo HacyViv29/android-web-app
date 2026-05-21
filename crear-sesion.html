@@ -186,25 +186,28 @@
 
                 <!-- Duración del QR -->
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">
+                  <label class="form-label fw-semibold">
                     Duración del QR
-                    </label>
+                  </label>
 
-                    <div class="input-group input-group-lg">
+                  <div class="qr-range-wrapper">
+
                     <input
-                        type="number"
-                        class="form-control"
-                        id="duracionQR"
-                        min="5"
-                        max="30"
-                        value="20"
-                        required>
+                      type="range"
+                      class="form-range slider"
+                      id="duracionQR"
+                      min="5"
+                      max="30"
+                      step="5"
+                      value="20">
 
-                    <span class="input-group-text">minutos</span>
-                    </div>
-
-                    <div class="form-text">
-                    La duración mínima es de 5 minutos y la máxima de 30 minutos.
+                    <div class="d-flex justify-content-between mt-1">
+                      <small>5</small>
+                      <small>10</small>
+                      <small>15</small>
+                      <small>20</small>
+                      <small>25</small>
+                      <small>30</small>
                     </div>
                 </div>
 

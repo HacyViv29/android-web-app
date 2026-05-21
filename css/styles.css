@@ -355,3 +355,29 @@ html.dark {
       font-family: monospace;
       font-size: 1rem;
     }
+
+    .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.form-text {
+  color: var(--text-muted);
+}
+
+.slider {
+  width: 100%;
+  --value: 20;
+}
+
+/* barra del slider */
+.slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--text-secondary) 0%,
+    var(--text-secondary) calc((var(--value) - 5) * 100% / 25),
+    rgba(128,128,128,0.2) calc((var(--value) - 5) * 100% / 25),
+    rgba(128,128,128,0.2) 100%
+  );
+}

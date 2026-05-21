@@ -26,3 +26,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   actualizarResumen();
 });
+
+const slider = document.getElementById("duracionQR");
+
+slider.addEventListener("input", () => {
+  slider.style.setProperty("--value", slider.value);
+});

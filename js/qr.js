@@ -23,6 +23,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   sesionActual = JSON.parse(sesionJSON);
 
+  const materiaTitulo = document.getElementById("materiaTitulo");
+  const grupoTitulo = document.getElementById("grupoTitulo");
+
+  if (materiaTitulo) {
+    materiaTitulo.textContent = sesionActual.materia || "Sin materia";
+  }
+
+  if (grupoTitulo) {
+    grupoTitulo.textContent = sesionActual.grupo || "Sin grupo";
+  }
+
   // Validar que qrcode.js está cargado
   if (typeof QRCode === "undefined") {
     alert("Error: librería QRCode no cargada.");
@@ -85,8 +96,11 @@ function iniciarTemporizador() {
       minutesValue.textContent = remainingSeconds;
       console.log(`📺 Demo mode - showing seconds: ${remainingSeconds}`);
     } else {
-      const minutes = Math.ceil(remainingSeconds / 60);
-      minutesValue.textContent = minutes;
+      const minutes = Math.floor(remainingSeconds / 60);
+      const seconds = remainingSeconds % 60;
+
+      minutesValue.textContent =
+        `${minutes}:${seconds.toString().padStart(2, "0")}`;
       console.log(`📺 Normal mode - showing minutes: ${minutes}`);
     }
 
