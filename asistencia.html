@@ -15,7 +15,7 @@
 <body>
 
 <!-- ==========================================
-     NAVBAR (igual al del maestro)
+     NAVBAR
 ========================================== -->
 <nav class="navbar navbar-expand-lg border-bottom"
      style="background: var(--card-bg); backdrop-filter: blur(8px);">
@@ -27,34 +27,127 @@
               style="min-width: 40px; padding: 0.375rem 0.5rem !important;">
         ←
       </button>
-      
-      <span class="navbar-brand fw-bold mb-0"
-            style="color: var(--text-main);">
+
+      <!-- Título -->
+      <span class="navbar-brand fw-bold mb-0" style="color: var(--text-main);">
         Asistencias en Vivo
       </span>
     </div>
 
-    <!-- hamburguesa -->
+    <!-- Botón hamburguesa (visible en móviles) -->
     <button class="navbar-toggler border-0 shadow-none"
             type="button"
             data-bs-toggle="collapse"
-            data-bs-target="#navbarMenu"
-            aria-label="Menú">
+            data-bs-target="#navbarAsistencia"
+            aria-controls="navbarAsistencia"
+            aria-expanded="false"
+            aria-label="Abrir menú">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="collapse navbar-collapse justify-content-end" id="navbarMenu">
-
+    <!-- Contenido colapsable -->
+    <div class="collapse navbar-collapse justify-content-end mt-3 mt-lg-0"
+         id="navbarAsistencia">
       <div class="d-flex flex-column flex-lg-row gap-2 mt-3 mt-lg-0">
-        <button id="btnSalirHamburguesa"
+        <!-- Ajustes -->
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-primary rounded-pill px-3"
+          data-bs-toggle="modal"
+          data-bs-target="#settingsModal">
+          Ajustes
+        </button>
+
+        <!-- Salir -->
+        <button id="btnSalirAsistencia"
                 class="btn btn-sm btn-outline-primary rounded-pill px-3">
           Salir
         </button>
       </div>
-
     </div>
   </div>
 </nav>
+
+<!-- ==========================================
+     MODAL DE AJUSTES
+========================================== -->
+<div class="modal fade" id="settingsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content card border-0">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold">Ajustes</h5>
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body pt-3">
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Tema</label>
+          <select class="form-select" id="themeSelect">
+            <option value="system" selected>Sistema</option>
+            <option value="light">Claro</option>
+            <option value="dark">Oscuro</option>
+          </select>
+        </div>
+
+        <div class="d-grid">
+          <button
+            type="button"
+            class="btn btn-outline-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#aboutModal"
+            data-bs-dismiss="modal">
+            Acerca de
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================
+     MODAL ACERCA DE
+========================================== -->
+<div class="modal fade" id="aboutModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content card border-0">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold">Acerca de</h5>
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body text-center pt-3">
+        <div class="logo-circle mx-auto mb-3" style="width: 80px; height: 80px;">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               width="32"
+               height="32"
+               fill="currentColor"
+               class="logo-icon"
+               viewBox="0 0 16 16">
+            <path d="M10.5 2a.5.5 0 0 1 .354.146L11.707 3H13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h1.293l.853-.854A.5.5 0 0 1 5.5 2h5ZM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+            <path d="M8 10a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/>
+          </svg>
+        </div>
+
+        <h4 class="fw-bold mb-1">AsistenciaQR</h4>
+        <p class="description mb-3">Versión Web 1.0</p>
+
+        <p class="mb-2">
+          Sistema de control de asistencia escolar mediante códigos QR.
+        </p>
+
+        <p class="description mb-0">
+          Desarrollado con HTML, Bootstrap, JavaScript y Firebase.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ==========================================
      CONTENIDO
@@ -96,7 +189,7 @@
             </tr>
           </thead>
 
-          <!-- 🔥 AQUÍ SE RENDERIZA TODO CON JS -->
+          <!--AQUÍ SE RENDERIZA TODO CON JS -->
           <tbody id="tablaVivo">
 
             <!-- placeholder opcional -->
@@ -132,10 +225,10 @@
 
   requiereAuth("maestro");
 
-  // Botón de salida del hamburguesa
-  const btnSalirHamburguesa = document.getElementById("btnSalirHamburguesa");
-  if (btnSalirHamburguesa) {
-    btnSalirHamburguesa.addEventListener("click", cerrarSesion);
+  // Botón de salida
+  const btnSalirAsistencia = document.getElementById("btnSalirAsistencia");
+  if (btnSalirAsistencia) {
+    btnSalirAsistencia.addEventListener("click", cerrarSesion);
   }
 </script>
 
