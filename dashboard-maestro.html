@@ -20,7 +20,7 @@
     <!-- Título -->
     <span class="navbar-brand fw-bold mb-0"
           style="color: var(--text-main);">
-      Panel del Alumno
+      Panel del Maestro
     </span>
 
     <!-- Botón hamburguesa (solo visible en pantallas pequeñas) -->
@@ -168,63 +168,281 @@
     </div>
 
     <!-- Tarjetas -->
-    <div class="row g-4">
-      <!-- Crear Sesión -->
-      <div class="col-md-4">
-        <div class="card feature-card h-100">
-          <div class="card-body p-4 text-center d-flex flex-column">
-            <div class="display-4 mb-3">📅</div>
-            <h5 class="fw-bold mb-2">Crear Sesión</h5>
-            <p class="description mb-4">
-              Genera una nueva sesión de clase para tomar asistencia.
-            </p>
-            <a href="crear-sesion.html"
-               class="btn btn-enter w-100 mt-auto">
-              Abrir
-            </a>
-          </div>
-        </div>
-      </div>
+    <!-- ==========================================
+     CREAR SESIÓN (CENTRADA)
+========================================== -->
+<div class="row justify-content-center mb-4">
+  <div class="col-lg-5 col-md-8">
+    <div class="card feature-card h-100">
+      <div class="card-body p-5 text-center d-flex flex-column">
+        <div class="display-3 mb-3">📅</div>
 
-      <!-- Mostrar QR -->
-      <div class="col-md-4">
-        <div class="card feature-card h-100">
-          <div class="card-body p-4 text-center d-flex flex-column">
-            <div class="display-4 mb-3">📷</div>
-            <h5 class="fw-bold mb-2">Mostrar QR</h5>
-            <p class="description mb-4">
-              Comparte el código QR para que los alumnos registren asistencia.
-            </p>
-            <a href="mostrar-qr.html"
-               class="btn btn-enter w-100 mt-auto">
-              Abrir
-            </a>
-          </div>
-        </div>
-      </div>
+        <h4 class="fw-bold mb-2">Crear Sesión</h4>
 
-      <!-- Asistencias -->
-      <div class="col-md-4">
-        <div class="card feature-card h-100">
-          <div class="card-body p-4 text-center d-flex flex-column">
-            <div class="display-4 mb-3">📋</div>
-            <h5 class="fw-bold mb-2">Historial de asistencia</h5>
-            <p class="description mb-4">
-              Consulta el listado de alumnos en las sesiones.
-            </p>
-            <a href="historial-asistencia.html"
-               class="btn btn-enter w-100 mt-auto">
-              Ver Lista
-            </a>
-          </div>
-        </div>
+        <p class="description mb-4">
+          Genera una nueva sesión de clase para tomar asistencia.
+        </p>
+
+        <a href="crear-sesion.html"
+           class="btn btn-enter w-100 mt-auto">
+          Crear Nueva Sesión
+        </a>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ==========================================
+     SESIONES ACTIVAS
+     (Ocultar con d-none cuando no existan)
+========================================== -->
+<div id="sesionesActivasSection" class="mb-4 d-none">
+  <div class="card">
+    <div class="card-body p-0">
+
+      <!-- Encabezado -->
+      <div class="text-center p-4 border-bottom">
+        <h2 class="fw-bold mb-2">Sesiones Activas</h2>
+        <p class="description mb-0">
+          Administra las sesiones actualmente disponibles.
+        </p>
+      </div>
+
+      <!-- Lista de sesiones -->
+      <div class="p-4" id="listaSesionesActivas">
+
+        <!-- Sesión activa (ejemplo) -->
+        <div class="card border-0 mb-3"
+             style="background: rgba(13,110,253,0.06);">
+          <div class="card-body">
+
+            <div class="row align-items-center g-3">
+              <!-- Información -->
+              <div class="col-lg-6">
+                <h5 class="fw-bold mb-1">Cálculo Diferencial</h5>
+                <p class="description mb-1">Grupo 3A</p>
+                <small class="description">
+                  Expira en 18 minutos
+                </small>
+              </div>
+
+              <!-- Estadísticas -->
+              <div class="col-lg-3 text-lg-center">
+                <h4 class="fw-bold mb-0">24</h4>
+                <small class="description">Asistencias</small>
+              </div>
+
+              <!-- Acciones -->
+              <div class="col-lg-3">
+                <div class="d-grid gap-2">
+                  <a href="mostrar-qr.html"
+                     class="btn btn-sm btn-outline-primary rounded-pill">
+                    Ver QR
+                  </a>
+
+                  <a href="asistencia.html"
+                     class="btn btn-sm btn-enter rounded-pill">
+                    Ver Asistencia
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- Fin sesión activa -->
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================
+     HISTORIAL DE ASISTENCIA
+========================================== -->
+<!-- Card principal -->
+      <div class="card">
+        <div class="card-body p-0">
+
+          <!-- Encabezado de la card -->
+          <div class="text-center p-4 border-bottom">
+            <h2 class="fw-bold mb-2">Historial de Asistencias</h2>
+            <p class="description mb-0">
+              Haz clic en "Ver asistentes" para mostrar el listado de alumnos.
+            </p>
+          </div>
+
+          <!-- Tabla de sesiones -->
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th class="px-4 py-3">Fecha</th>
+                  <th class="px-4 py-3">Materia</th>
+                  <th class="px-4 py-3">Grupo</th>
+                  <th class="px-4 py-3">Duración</th>
+                  <th class="px-4 py-3">Presentes</th>
+                  <th class="px-4 py-3">Sesión</th>
+                </tr>
+              </thead>
+              <tbody id="tablaSesiones">
+                <!-- Sesión 1 -->
+                <tr>
+                  <td class="px-4 py-3">20/05/2026</td>
+                  <td class="px-4 py-3 fw-semibold">Cálculo Diferencial</td>
+                  <td class="px-4 py-3">3A</td>
+                  <td class="px-4 py-3">20 min</td>
+                  <td class="px-4 py-3">
+                    <span class="badge rounded-pill text-bg-success">28 / 30</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <button
+                      class="btn btn-sm btn-outline-primary rounded-pill px-3"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#session1">
+                      Ver asistentes
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Detalle Sesión 1 -->
+                <tr class="collapse" id="session1">
+                  <td colspan="6" class="p-0">
+                    <div class="p-4 border-top">
+                      <h5 class="fw-bold mb-3">Lista de Asistentes</h5>
+
+                      <div class="table-responsive">
+                        <table class="table table-sm align-middle mb-0">
+                          <thead>
+                            <tr>
+                              <th>Alumno</th>
+                              <th>Hora</th>
+                              <th>Estado</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>Juan Pérez</td>
+                              <td>08:05</td>
+                              <td>
+                                <span class="badge rounded-pill text-bg-success">
+                                  Presente
+                                </span>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>María López</td>
+                              <td>08:07</td>
+                              <td>
+                                <span class="badge rounded-pill text-bg-success">
+                                  Presente
+                                </span>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>Carlos Hernández</td>
+                              <td>08:10</td>
+                              <td>
+                                <span class="badge rounded-pill text-bg-warning text-dark">
+                                  Retardo
+                                </span>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>Ana García</td>
+                              <td>—</td>
+                              <td>
+                                <span class="badge rounded-pill text-bg-danger">
+                                  Ausente
+                                </span>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Sesión 2 -->
+                <tr>
+                  <td class="px-4 py-3">18/05/2026</td>
+                  <td class="px-4 py-3 fw-semibold">Cálculo Diferencial</td>
+                  <td class="px-4 py-3">3A</td>
+                  <td class="px-4 py-3">15 min</td>
+                  <td class="px-4 py-3">
+                    <span class="badge rounded-pill text-bg-success">27 / 30</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <button
+                      class="btn btn-sm btn-outline-primary rounded-pill px-3"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#session2">
+                      Ver asistentes
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Detalle Sesión 2 -->
+                <tr class="collapse" id="session2">
+                  <td colspan="6" class="p-0">
+                    <div class="p-4 border-top">
+                      <h5 class="fw-bold mb-3">Lista de Asistentes</h5>
+                      <p class="description mb-0">
+                        Aquí se mostrará el listado de alumnos de esta sesión.
+                      </p>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Sesión 3 -->
+                <tr>
+                  <td class="px-4 py-3">15/05/2026</td>
+                  <td class="px-4 py-3 fw-semibold">Cálculo Diferencial</td>
+                  <td class="px-4 py-3">3A</td>
+                  <td class="px-4 py-3">10 min</td>
+                  <td class="px-4 py-3">
+                    <span class="badge rounded-pill text-bg-warning text-dark">
+                      25 / 30
+                    </span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <button
+                      class="btn btn-sm btn-outline-primary rounded-pill px-3"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#session3">
+                      Ver asistentes
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Detalle Sesión 3 -->
+                <tr class="collapse" id="session3">
+                  <td colspan="6" class="p-0">
+                    <div class="p-4 border-top">
+                      <h5 class="fw-bold mb-3">Lista de Asistentes</h5>
+                      <p class="description mb-0">
+                        Aquí se mostrará el listado de alumnos de esta sesión.
+                      </p>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
   </div>
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/theme.js"></script>
+  <script type="module" src="js/sesiones-activas.js"></script>
   <script type="module">
     import { cerrarSesion } from "./js/auth.js";
     import { requiereAuth  } from "./js/auth.js";
