@@ -182,7 +182,7 @@ async function iniciarCamara() {
 // ────────────────────────────────────────────────────────────────────
 // 5️⃣ DETENER CÁMARA
 // ────────────────────────────────────────────────────────────────────
-async function detenerCamara() {
+export async function detenerCamara() {
   if (html5Qrcode) {
     try {
       await html5Qrcode.stop();

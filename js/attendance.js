@@ -10,6 +10,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
 import { auth, db } from "./firebase-config.js";
 import { manejarBtnRegreso, requiereAuth } from "./auth.js";
+import { detenerCamara } from "./camera.js";
 
 // Verificar autenticación
 requiereAuth("alumno");
@@ -134,7 +135,7 @@ export async function procesarToken(qrContent) {
 
 // ─── MOSTRAR MODAL DE ÉXITO ────────────────────────────────────────────────
 
-function mostrarModalExito(materia, grupo) {
+async function mostrarModalExito(materia, grupo) {
   // Actualizar datos del modal
   const modalMateria = document.getElementById("modalMateria");
   const modalGrupo = document.getElementById("modalGrupo");
@@ -162,6 +163,11 @@ function mostrarModalExito(materia, grupo) {
   if (qrInput) {
     qrInput.value = "";
   }
+
+  // Detener cámara después de un pequeño delay para que sea visible la transición
+  setTimeout(async () => {
+    await detenerCamara();
+  }, 300);
 }
 
 // ─── ESCUCHAR FORMULARIO MANUAL ────────────────────────────────────────────
