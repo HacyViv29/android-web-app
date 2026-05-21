@@ -76,7 +76,7 @@ function iniciarVivo(maestroId) {
           <span class="badge rounded-pill text-bg-success">Activa</span>
         </td>
         <td class="px-4 py-3">
-          <a href="mostrar-qr.html" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+          <a href="mostrar-qr.html?id=${sid}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
             Ver QR
           </a>
         </td>

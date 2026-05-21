@@ -1,5 +1,5 @@
 // js/qr.js
-import { updateDoc, doc } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+import { updateDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
 import { auth, db } from "./firebase-config.js";
 import { manejarBtnRegreso, requiereAuth } from "./auth.js";
 
@@ -19,17 +19,58 @@ let sesionExpirada = false;
 
 // ─── INICIALIZACIÓN ────────────────────────────────────────────────────────
 
-document.addEventListener("DOMContentLoaded", () => {
-  // Leer sessionStorage
-  const sesionJSON = sessionStorage.getItem("sesionActual");
-  if (!sesionJSON) {
-    alert("No hay sesión activa. Redirigiendo...");
-    window.location.href = "dashboard-maestro.html";
-    return;
+document.addEventListener("DOMContentLoaded", async () => {
+  // Intentar leer desde URL (?id=sesionId) primero
+  const urlParams = new URLSearchParams(window.location.search);
+  const sesionIdFromUrl = urlParams.get("id");
+
+  if (sesionIdFromUrl) {
+    // Buscar sesión en Firestore por ID
+    try {
+      const docRef = doc(db, "sesiones", sesionIdFromUrl);
+      const docSnap = await getDoc(docRef);
+
+      if (docSnap.exists()) {
+        const firestoreData = docSnap.data();
+        
+        // Construir sesionActual desde Firestore
+        sesionActual = {
+          sesionId: sesionIdFromUrl,
+          token: firestoreData.token,
+          materia: firestoreData.materia,
+          grupo: firestoreData.grupo,
+          expira: firestoreData.expira,
+          modoDemo: false, // No disponible en Firestore, asumir false
+          duracion: 0 // No disponible en Firestore
+        };
+
+        console.log("✅ Sesión cargada desde Firestore por ID:", sesionIdFromUrl);
+      } else {
+        throw new Error("Sesión no encontrada en Firestore");
+      }
+    } catch (error) {
+      console.warn("⚠️ No se pudo leer sesión desde Firestore:", error);
+      // Fallback: intentar sessionStorage
+      const sesionJSON = sessionStorage.getItem("sesionActual");
+      if (!sesionJSON) {
+        alert("No hay sesión activa. Redirigiendo...");
+        window.location.href = "dashboard-maestro.html";
+        return;
+      }
+      sesionActual = JSON.parse(sesionJSON);
+    }
+  } else {
+    // Leer sesionStorage (para crear nuevas sesiones desde crear-sesion.html)
+    const sesionJSON = sessionStorage.getItem("sesionActual");
+    if (!sesionJSON) {
+      alert("No hay sesión activa. Redirigiendo...");
+      window.location.href = "dashboard-maestro.html";
+      return;
+    }
+    sesionActual = JSON.parse(sesionJSON);
   }
 
-  sesionActual = JSON.parse(sesionJSON);
-
+  // Mostrar datos en títulos
   const materiaTitulo = document.getElementById("materiaTitulo");
   const grupoTitulo = document.getElementById("grupoTitulo");
 
